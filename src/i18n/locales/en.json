@@ -1,0 +1,235 @@
+{
+  "common": {
+    "appTitle": "Sudoku Solver"
+  },
+
+  "home": {
+    "title_primary": "SUDOKU",
+    "title_highlight": "SOLVER",
+    "subtitle": "Visualize the Power of Constraint Satisfaction & Graph Theory.",
+    "how_it_works": "How it Works",
+    "sections": {
+      "status": "Status",
+      "actions": "Actions",
+      "backtracking": "Backtracking Visualization"
+    },
+    "actions": {
+      "generate": "GENERATE GAME",
+      "cancel": "CANCEL SOLVING",
+      "solve": "SHOW SOLUTION",
+      "clear": "CLEAR BOARD"
+    },
+    "tooltips": {
+      "generate": "Change difficulty in the settings.",
+      "cancel": "Instantly stop solving.",
+      "solve": "Solve the puzzle.",
+      "clear": "Reset all cells to empty.",
+      "view_toggle": "Toggle Grid / Graph View"
+    },
+    "info": {
+      "grid_info": "9 × 9 Grid",
+      "grid_desc": "Optimized for backtracking and graph coloring solvers.",
+      "backtracking_desc": "The solver identifies the optimal sequence of placements. The process log highlights the correct steps taken to reach the final solution.",
+      "process_log": "Process Log",
+      "awaiting": "Awaiting algorithmic initiation..."
+    },
+    "status": {
+      "strategy": "Strategy:",
+      "logic": "Logic:",
+      "cluesT": "Clues:",
+      "clues": "Clues"
+    }
+  },
+
+  "tutorial": {
+    "title": "Welcome!",
+    "subtitle": "Follow these steps to solve your first Sudoku.",
+    "steps": {
+      "generate": {
+        "title": "Generate a Game",
+        "description": "Press the <strong>GENERATE GAME</strong> button to get a random layout instantly."
+      },
+      "solve": {
+        "title": "Solve & Visualize",
+        "description": "Click <em>SHOW SOLUTION</em> to watch the CSP Solver find the answer in real-time."
+      },
+      "manual": {
+        "title": "Enter Your Own",
+        "description": "Prefer a challenge? Click any cell to input numbers manually and solve your favorite daily puzzle."
+      }
+    },
+    "cta": "Get Started"
+  },
+
+  "nav": {
+    "home": "Home",
+    "levels": "Levels",
+    "theory": "Theory",
+    "settings": "Settings",
+    "help": "Help"
+  },
+
+  "footer": {
+    "build": "BUILD"
+  },
+
+  "levels": {
+    "title": "MISSION CONTROL",
+    "subtitle": "Select a generated difficulty target or import a challenge from the Sudoku ecosystem.",
+    "initial_constraints": "INITIAL CONSTRAINTS",
+    "level_easy_name": "Easy",
+    "level_easy_desc": "Perfect for beginners. Focuses on basic elimination and single-candidate logic.",
+    "level_medium_name": "Medium",
+    "level_medium_desc": "A balanced challenge. Requires intermediate techniques like hidden pairs.",
+    "level_hard_name": "Hard",
+    "level_hard_desc": "Expert level. Prepare for deep search and complex constraint propagation.",
+    "level_extreme_name": "Extreme",
+    "level_extreme_desc": "The edge of possibility. Near-minimum clues that test the limits of algorithmic pruning.",
+    "heuristics_title": "Solver Heuristics",
+    "fc_label": "Forward Checking",
+    "fc_short_desc": "Prunes dead search branches early.",
+    "mrv_label": "MRV Heuristic",
+    "mrv_short_desc": "Picks cell with fewest options.",
+    "clipboard_title": "Puzzle Clipboard",
+    "clipboard_sublabel": "Import external game",
+    "clipboard_placeholder": "81 digits from 0-9 with zeros (0) or dots (.) representing empty cells (e.g. 003020600900305001001806400...)",
+    "remaining": "remaining",
+    "launch_button": "Launch Custom Puzzle",
+    "invalid_puzzle": "Invalid puzzle string. Must be exactly 81 characters."
+  },
+
+  "theory": {
+    "doc_badge": "Documentation",
+    "title_primary": "Sudoku &",
+    "title_highlight": "Graph Theory",
+    "subtitle": "Exploring Sudoku as a Constraint Satisfaction Problem (CSP) through optimized graph coloring algorithms.",
+    "back_to_home": "Back to Home",
+    "pillar1": {
+      "title": "The Mathematical Model",
+      "p1": "In graph theory, a Sudoku puzzle is modeled as a <1>graph G with 81 vertices</1>. Each cell in the grid represents a vertex. An edge connects two vertices if they share the same row, column, or 3x3 block.",
+      "p2": "Solving the puzzle means finding a <1>9-coloring</1>: assigning one of 9 colors (numbers) to each vertex such that no two adjacent vertices share the color.",
+      "complexity": "Complexity",
+      "search_space": "Constant on a 9x9 grid",
+      "complexity_desc": "With 9⁸¹ possible combinations, we need to use heuristics to solve it fast enough.",
+      "constraints": "Constraints",
+      "binary_edges": "810 Binary Edges",
+      "constraints_desc": "Every edge represents a rule that must not be violated (CSP rules)."
+    },
+    "pillar2": {
+      "title": "Heuristics & Search",
+      "mrv_title": "MRV: Minimum Remaining Values",
+      "mrv_desc": "Also known as the <1>'Most Constrained Variable'</1> heuristic. The algorithm prioritizes filling cells with the fewest possible legal numbers. This reduces the branching factor of the search tree significantly.",
+      "fc_title": "Forward Checking",
+      "fc_desc": "Instead of waiting for a conflict to occur, the solver looks ahead. When a value is assigned to a cell, it removes that value from the domain of all its neighbors. If any domain becomes empty, it backtracks immediately."
+    },
+    "backtracking": {
+      "title": "The backtracking process",
+      "desc": "When the solver encounters a vertex that cannot be colored without violating a constraint, it 'backtracks' to the previous decision point and tries the next available color. Combined with MRV, this process prunes millions of invalid combinations per second."
+    },
+    "graph": {
+      "title": "Live Graph Model",
+      "subtitle": "Concept abstraction",
+      "replay": "Replay Abstraction",
+      "hint": "Click any node to visualize its constraint edges. In a Sudoku graph, every node is connected to 20 other nodes.",
+      "nodes": "Nodes (Cells)",
+      "edges": "Edges (Rules)"
+    },
+    "formula": {
+      "title": "Master Formula",
+      "desc": "Where each cᵢ ∈ {1..9} and matches all constraints in E."
+    }
+  },
+
+  "settings": {
+    "title": "SETTINGS",
+    "description": "Configure the solver algorithms and visualization performance for your Sudoku sessions.",
+    "visual": "01. Visual Performance",
+    "generation": "02. Puzzle Generation",
+    "logic": "03. Solving Logic (CSP Heuristics)",
+    "speed": "Backtracking Speed",
+    "speed_desc": "Visualization Delay",
+    "difficulty": "Generation Difficulty",
+    "clues": "Clues",
+    "forward_checking": "Forward Checking",
+    "forward_checking_desc": "Early-exit logic that prunes search branches if any empty cell becomes impossible to fill.",
+    "mrv": "MRV Heuristic",
+    "mrv_desc": "Minimum Remaining Values: Always picks the cell with the fewest valid options next.",
+    "language": "Language Settings",
+    "language_label": "App Language",
+    "language_sublabel": "Select Display Locale",
+    "speed_instant": "Instant",
+    "speed_slow": "Slow Motion",
+    "difficulty_sublabel": "Pre-filled Constraints",
+    "diff_extreme": "Extreme",
+    "diff_hard": "Hard",
+    "diff_medium": "Medium",
+    "diff_easy": "Easy",
+    "pro_tip": "Pro Tip",
+    "pro_tip_desc": "Turning off both MRV and Forward Checking will force the solver into a 'Naive Backtracking' mode."
+  },
+
+  "help": {
+    "title_primary": "Help &",
+    "title_highlight": "Support",
+    "subtitle": "Everything you need to master the Sudoku Solver tool, understand the underlying tech, and see what's coming next.",
+    "back_to_solver": "Back to Solver",
+    "guide_title": "Quick Start Guide",
+    "step1": {
+      "title": "Generate a Game",
+      "desc": "Use the <1>GENERATE GAME</1> button in the sidebar to create a valid, solvable Sudoku puzzle instantly based on your settings."
+    },
+    "step2": {
+      "title": "Solve & Visualize",
+      "desc": "Click <1>SHOW SOLUTION</1> to witness the Constraint Satisfaction algorithm in action as it prunes the state space in real-time."
+    },
+    "step3": {
+      "title": "Manual Input",
+      "desc": "Select any cell and use your keyboard (1-9) to input values. The solver will detect conflicts instantly. Navigate the grid using arrow keys for a desktop-class experience."
+    },
+    "roadmap": {
+      "title": "Future Upgrades",
+      "subtitle": "Phase 2 Roadmap & Beyond",
+      "status": {
+        "planned": "Planned",
+        "dev": "In Development",
+        "concept": "Concept"
+      },
+      "item1": {
+        "title": "Human-Logic Explainer",
+        "desc": "Step-by-step logic hints identifying advanced techniques like X-Wing and Swordfish via graph coloring."
+      },
+      "item2": {
+        "title": "Performance Dashboard",
+        "desc": "Real-time visualization of recursion depth, pruning efficiency, and constraint satisfaction metrics."
+      },
+      "item3": {
+        "title": "Multi-Algorithm Race",
+        "desc": "Compare DLX (Dancing Links) vs CSP implementations side-by-side to visualize speed differences."
+      },
+      "item4": {
+        "title": "Interactive Node Physics",
+        "desc": "Dynamic particle system allowing users to manipulate graph nodes to visualize constraint tension."
+      }
+    },
+    "theory_card": {
+      "title": "Deeper Understanding",
+      "desc": "Want to know how the Graph Coloring algorithm works? Explore the mathematical bridge between empty cells and vertices.",
+      "button": "Explore the Theory"
+    },
+    "support": {
+      "status": "System Status",
+      "desc": "Facing performance issues? The solver is optimized for modern multi-core processors using specialized Web Workers.",
+      "report": "Report Bug",
+      "log": "Dev Log",
+      "links":
+      {
+        "report": "GitHub Issues",
+        "log": "GitHub Repository"
+      }
+    },
+
+    "version": {
+      "title": "Product Version Info"
+    }
+  }
+}

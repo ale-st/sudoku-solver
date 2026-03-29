@@ -1,0 +1,229 @@
+{
+  "common": {
+    "appTitle": "Sudoku Solver"
+  },
+
+  "home": {
+    "title_primary": "SUDOKU",
+    "title_highlight": "SOLVER",
+    "subtitle": "Visualize o poder da Satisfação de Restrições e Teoria dos Grafos.",
+    "how_it_works": "Como funciona",
+    "sections": {
+      "status": "Status",
+      "actions": "Ações",
+      "backtracking": "Visualização de Backtracking"
+    },
+    "actions": {
+      "generate": "GERAR JOGO",
+      "cancel": "CANCELAR SOLUÇÃO",
+      "solve": "MOSTRAR SOLUÇÃO",
+      "clear": "LIMPAR TABULEIRO"
+    },
+    "tooltips": {
+      "generate": "Mude a dificuldade nas configurações.",
+      "cancel": "Pare de resolver instantaneamente.",
+      "solve": "Resolva o quebra-cabeça.",
+      "clear": "Limpe todas as células.",
+      "view_toggle": "Alternar Grade / Grafo"
+    },
+    "info": {
+      "grid_info": "9 × 9 Grid",
+      "grid_desc": "Otimizado para solvers de backtracking e coloração de grafos.",
+      "backtracking_desc": "O solver identifica a sequência ideal de colocações. O log do processo destaca os passos corretos dados para alcançar a solução final.",
+      "process_log": "Log do Processo",
+      "awaiting": "Aguardando iniciação algorítmica..."
+    },
+    "status": {
+      "strategy": "Estratégia:",
+      "logic": "Lógica:",
+      "cluesT": "Pistas:",
+      "clues": "Pistas"
+    }
+  },
+
+  "tutorial": {
+    "title": "Bem-vindo!",
+    "subtitle": "Siga estes passos para resolver o seu primeiro Sudoku.",
+    "steps": {
+      "generate": {
+        "title": "Gerar um Jogo",
+        "description": "Pressione o botão <strong>GERAR JOGO</strong> para obter um layout aleatório instantaneamente."
+      },
+      "solve": {
+        "title": "Resolver & Visualizar",
+        "description": "Clique em <em>MOSTRAR SOLUÇÃO</em> para assistir o Solver de CSP encontrar a resposta em tempo real."
+      },
+      "manual": {
+        "title": "Insira o Seu Próprio",
+        "description": "Prefere um desafio? Clique em qualquer célula para inserir números manualmente e resolver o seu quebra-cabeça diário favorito."
+      }
+    },
+    "cta": "Começar"
+  },
+
+  "nav": {
+    "home": "Home",
+    "levels": "Níveis",
+    "theory": "Teoria",
+    "settings": "Configurações",
+    "help": "Ajuda"
+  },
+
+  "footer": {
+    "build": "BUILD"
+  },
+
+  "levels": {
+    "title": "CONTROLE DE NÍVEIS",
+    "subtitle": "Selecione um alvo de dificuldade gerado ou importe um desafio do ecossistema Sudoku.",
+    "initial_constraints": "RESTRIÇÕES INICIAIS",
+    "level_easy_name": "Fácil",
+    "level_easy_desc": "Perfeito para iniciantes. Foca na eliminação básica e lógica de candidato único.",
+    "level_medium_name": "Médio",
+    "level_medium_desc": "Um desafio equilibrado. Requer técnicas intermediárias como pares ocultos.",
+    "level_hard_name": "Difícil",
+    "level_hard_desc": "Nível de especialista. Prepare-se para busca profunda e propagação de restrições complexas.",
+    "level_extreme_name": "Extremo",
+    "level_extreme_desc": "O limite da possibilidade. Pistas quase mínimas que testam os limites da poda algorítmica.",
+    "heuristics_title": "Heurísticas do Solver",
+    "fc_label": "Verificação Antecipada",
+    "fc_short_desc": "Poda ramos de busca mortos antecipadamente.",
+    "mrv_label": "Heurística MRV",
+    "mrv_short_desc": "Escolhe a célula com menos opções.",
+    "clipboard_title": "Clipboard de Puzzles",
+    "clipboard_sublabel": "Importar jogo",
+    "clipboard_placeholder": "81 dígitos de 0-9 com zeros (0) ou pontos (.) representando células vazias (ex: 003020600900305001001806400...)",
+    "remaining": "restantes",
+    "launch_button": "Iniciar Puzzle Personalizado",
+    "invalid_puzzle": "String do puzzle inválida. Deve ter exatamente 81 caracteres."
+  },
+
+  "theory": {
+    "doc_badge": "Documentação",
+    "title_primary": "Sudoku &",
+    "title_highlight": "Teoria dos Grafos",
+    "subtitle": "Explorando Sudoku como um Problema de Satisfação de Restrições (CSP) através de algoritmos otimizados de coloração de grafos.",
+    "back_to_home": "Voltar para Home",
+    "pillar1": {
+      "title": "O Modelo Matemático",
+      "p1": "Na teoria dos grafos, um puzzle de Sudoku é modelado como um <1>grafo G com 81 vértices</1>. Cada célula da grade representa um vértice. Uma aresta conecta dois vértices se eles compartilham a mesma linha, coluna ou bloco 3x3.",
+      "p2": "Resolver o puzzle significa encontrar uma <1>coloração de 9 cores</1>: atribuir uma de 9 cores (números) a cada vértice de modo que nenhum vértice adjacente compartilhe a mesma cor.",
+      "complexity": "Complexidade",
+      "search_space": "Constante em uma grade 9x9",
+      "complexity_desc": "Com 9⁸¹ combinações possíveis, precisamos usar heurísticas para resolvê-lo rápido o suficiente.",
+      "constraints": "Restrições",
+      "binary_edges": "810 Arestas Binárias",
+      "constraints_desc": "Cada aresta representa uma regra que não deve ser violada (regras CSP)."
+    },
+    "pillar2": {
+      "title": "Heurísticas e Busca",
+      "mrv_title": "MRV: Minimum Remaining Values",
+      "mrv_desc": "Também conhecida como a heurística <1>'Variável Mais Restrita'</1>. O algoritmo prioriza o preenchimento de células com o menor número possível de valores legais. Isso reduz significativamente o fator de ramificação da árvore de busca.",
+      "fc_title": "Verificação Antecipada",
+      "fc_desc": "Em vez de esperar por um conflito, o solver olha para frente. Quando um valor é atribuído a uma célula, ele remove esse valor do domínio de todos os seus vizinhos. Se algum domínio se tornar vazio, ele retrocede imediatamente."
+    },
+    "backtracking": {
+      "title": "O processo de backtracking",
+      "desc": "Quando o solver encontra um vértice que não pode ser colorido sem violar uma restrição, ele 'retrocede' para o ponto de decisão anterior e tenta a próxima cor disponível. Combinado com o MRV, esse processo poda milhões de combinações inválidas por segundo."
+    },
+    "graph": {
+      "title": "Modelo de Grafo em Tempo Real",
+      "subtitle": "Abstração de conceito",
+      "replay": "Repetir Abstração",
+      "hint": "Clique em qualquer nó para visualizar suas arestas de restrição. Em um grafo de Sudoku, cada nó está conectado a outros 20 nós.",
+      "nodes": "Nós (Células)",
+      "edges": "Arestas (Regras)"
+    },
+    "formula": {
+      "title": "Fórmula Mestra",
+      "desc": "Onde cada cᵢ ∈ {1..9} e corresponde a todas as restrições em E."
+    }
+  },
+
+  "settings": {
+    "title": "CONFIGURAÇÕES",
+    "description": "Configure os algoritmos do solver e o desempenho da visualização para suas sessões de Sudoku.",
+    "visual": "01. Desempenho Visual",
+    "generation": "02. Geração de Puzzles",
+    "logic": "03. Lógica de Resolução (Heurísticas CSP)",
+    "speed": "Velocidade de Backtracking",
+    "speed_desc": "Delay de Visualização",
+    "difficulty": "Dificuldade de Geração",
+    "clues": "Pistas",
+    "forward_checking": "Verificação Antecipada",
+    "forward_checking_desc": "Lógica de saída antecipada que poda ramos de busca se qualquer célula vazia se tornar impossível de preencher.",
+    "mrv": "Heurística MRV",
+    "mrv_desc": "Minimum Remaining Values: Sempre escolhe a célula com o menor número de opções válidas a seguir.",
+    "language": "Configurações de Idioma",
+    "language_label": "Idioma do Aplicativo",
+    "language_sublabel": "Selecione o Local de Exibição",
+    "speed_instant": "Instantâneo",
+    "speed_slow": "Câmera Lenta",
+    "difficulty_sublabel": "Restrições Pré-preenchidas",
+    "diff_extreme": "Extremo",
+    "diff_hard": "Difícil",
+    "diff_medium": "Médio",
+    "diff_easy": "Fácil",
+    "pro_tip": "Dica",
+    "pro_tip_desc": "Desligar o MRV e o Forward Checking forçará o solver a entrar no modo 'Backtracking Ingênuo'."
+  },
+
+  "help": {
+    "title_primary": "Ajuda &",
+    "title_highlight": "Suporte",
+    "subtitle": "Tudo o que você precisa para dominar a ferramenta de resolução de Sudoku, entender a tecnologia subjacente e ver o que vem a seguir.",
+    "back_to_solver": "Voltar para o Solver",
+    "guide_title": "Guia de Início Rápido",
+    "step1": {
+      "title": "Gerar um Jogo",
+      "desc": "Use o botão <1>GENERATE GAME</1> na barra lateral para criar um puzzle de Sudoku válido e solúvel instantaneamente com base nas suas configurações."
+    },
+    "step2": {
+      "title": "Resolver e Visualizar",
+      "desc": "Clique em <1>SHOW SOLUTION</1> para testemunhar o algoritmo de Satisfação de Restrições em ação enquanto ele poda o espaço de estados em tempo real."
+    },
+    "step3": {
+      "title": "Entrada Manual",
+      "desc": "Selecione qualquer célula e use o teclado (1-9) para inserir valores. O solver detectará conflitos instantaneamente. Navegue pela grade usando as teclas de seta para uma experiência de nível desktop."
+    },
+    "roadmap": {
+      "title": "Atualizações Futuras",
+      "subtitle": "Roadmap da Fase 2 e Além",
+      "status": {
+        "planned": "Planejado",
+        "dev": "Em Desenvolvimento",
+        "concept": "Conceito"
+      },
+      "item1": {
+        "title": "Explicador de Lógica Humana",
+        "desc": "Dicas de lógica passo a passo identificando técnicas avançadas como X-Wing e Swordfish via coloração de grafos."
+      },
+      "item2": {
+        "title": "Painel de Desempenho",
+        "desc": "Visualização em tempo real da profundidade de recursão, eficiência de poda e métricas de satisfação de restrições."
+      },
+      "item3": {
+        "title": "Corrida Multi-Algoritmo",
+        "desc": "Compare DLX (Dancing Links) vs CSP implementations side-by-side to visualize speed differences."
+      },
+      "item4": {
+        "title": "Física de Nós Interativa",
+        "desc": "Sistema de partículas dinâmico permitindo que os usuários manipulem nós de grafo para visualizar a tensão de restrição."
+      }
+    },
+    "theory_card": {
+      "title": "Compreensão mais profunda",
+      "desc": "Quer saber como funciona o algoritmo de Coloração de Grafos? Explore a ponte matemática entre células vazias e vértices.",
+      "button": "Explore a Teoria"
+    },
+    "support": {
+      "status": "Status do Sistema",
+      "desc": "Enfrentando problemas de desempenho? O solver é otimizado para processadores modernos multi-core usando Web Workers especializados.",
+      "report": "Reportar Bug",
+      "log": "Dev Log"
+    },
+    "version": {
+      "title": "Informações da Versão do Produto"
+    }
+  }
+}
